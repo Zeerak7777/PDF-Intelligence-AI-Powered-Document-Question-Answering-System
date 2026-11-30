@@ -1,0 +1,59 @@
+
+# Environment variables
+python-dotenv
+
+# LangChain core and integrations
+langchain
+langchain-core
+langchain-groq
+langchain-chroma
+langchain-text-splitters
+
+# Vector Database
+chromadb
+
+# Embeddings
+sentence-transformers
+
+# Document Loaders
+pypdf
+unstructured
+
+# Frontend
+streamlit
+
+# Data validation and structured output
+pydantic
+
+# Utilities
+numpy
+pandas
+
+
+
+
+
+
+'''from dotenv import load_dotenv
+from langchain_groq import ChatGroq
+from langchain_community.document_loaders import PyPDFLoader
+from langchain_core.prompts import ChatPromptTemplate
+from langchain_text_splitters import RecursiveCharacterTextSplitterTextSplitter
+
+load_dotenv()
+## LOAD PDF
+data = PyPDFLoader("document loaders/genai-principles.pdf")
+docs = data.load()
+## SPLIT THE PDF INTO CHUNKS USING RecursiveCharacterTextSplitterTextSplitter
+splitter = RecursiveCharacterTextSplitterTextSplitter( chunk_size = 1000, chunk_overlap = 100)
+chunks = splitter.split_documents(docs)
+## PROVIDE THE PROMPT TEMPLATE
+template = ChatPromptTemplate.from_messages(
+    [
+        ("system","you are an AI that summarizes the text"),
+        ("human","{data}")
+    ]
+)
+## PROVIDE THE MODEL 
+model = ChatGroq(model_name = "openai/gpt-oss-120b")
+'''
